@@ -1,0 +1,12 @@
+{% extends 'profiles/base.html' %}
+{% block title %}Add User{% endblock %}
+{% block content %}
+<h2>Add User Details</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    {{ profile_form.as_p }}
+    <button type="submit">Add User</button>
+</form>
+{% endblock %}
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>

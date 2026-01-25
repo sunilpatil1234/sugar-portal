@@ -1,0 +1,22 @@
+{% extends 'profiles/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-6">
+    <h2 class="text-2xl font-bold mb-4 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]">
+        Welcome back, {{ user.username }}!
+    </h2>
+
+    <p class="text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.6)] mb-6">
+        Your personal dashboard is ready. Manage your profile or explore the list of registered users.
+    </p>
+
+    <div class="space-x-4">
+        <a href="{% url 'edit_profile' %}" class="bg-blue-500 text-white p-2 rounded">Edit Profile</a>
+        <a href="{% url 'all_users' %}" class="bg-green-500 text-white p-2 rounded">View All Users</a>
+        <a href="{% url 'logout' %}" class="bg-red-500 text-white p-2 rounded">Logout</a>
+    </div>
+</div>
+{% endblock %}
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>

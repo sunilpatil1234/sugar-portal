@@ -1,0 +1,26 @@
+{% extends 'profiles/base.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded shadow mt-6">
+    <h2 class="text-2xl font-bold mb-6 text-center">Edit Profile</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label class="block mb-1">Contact Number</label>
+            <input type="text" name="contact_number" value="{{ profile.contact_number }}" class="w-full border p-2 rounded">
+        </div>
+        <div class="mb-4">
+            <label class="block mb-1">Designation</label>
+            <input type="text" name="designation" value="{{ profile.designation }}" class="w-full border p-2 rounded">
+        </div>
+        <div class="mb-4">
+            <label class="block mb-1">Factory Name</label>
+            <input type="text" name="factory_name" value="{{ profile.factory_name }}" class="w-full border p-2 rounded">
+        </div>
+        <button type="submit" class="bg-blue-500 text-white p-2 rounded w-full">Update</button>
+    </form>
+    <a href="{% url 'dashboard' %}" class="text-blue-500 mt-4 inline-block">Back to Dashboard</a>
+</div>
+{% endblock %}

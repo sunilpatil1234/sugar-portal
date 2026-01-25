@@ -1,0 +1,51 @@
+{% extends 'profiles/base.html' %}
+
+{% block title %}All Users{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-6 p-4 bg-white rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">All Registered M.Sc Sugar Technologists</h2>
+
+    <table class="w-full border-collapse">
+<thead>
+<tr class="bg-gray-200">
+    <th class="border px-4 py-2">S.No</th>
+    <th class="border px-4 py-2">Username</th>
+    <th class="border px-4 py-2">Email</th>
+    <th class="border px-4 py-2">Contact Number</th>
+    <th class="border px-4 py-2">Designation</th>
+    <th class="border px-4 py-2">Factory Name</th>
+    <th class="border px-4 py-2">Actions</th>
+</tr>
+</thead>
+
+<tbody>
+{% for profile in profiles %}
+<tr class="text-center">
+    
+    <!-- Serial Number -->
+    <td class="border px-4 py-2">{{ forloop.counter }}</td>
+
+    <td class="border px-4 py-2">{{ profile.user.username }}</td>
+    <td class="border px-4 py-2">{{ profile.user.email }}</td>
+    <td class="border px-4 py-2">{{ profile.contact_number }}</td>
+    <td class="border px-4 py-2">{{ profile.designation }}</td>
+    <td class="border px-4 py-2">{{ profile.factory_name }}</td>
+
+    <td class="border px-4 py-2">
+        {% if profile.user == user %}
+            <a href="{% url 'edit_profile' %}" class="text-blue-500">Edit</a> |
+            <a href="{% url 'delete_profile' %}" class="text-red-500">Delete</a>
+        {% else %}
+            <span class="text-gray-400">No Access</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+
+    <a href="{% url 'dashboard' %}" class="text-blue-500 mt-4 inline-block">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Professional Portal — M.Sc Sugar Technologist{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'profiles/styles.css' %}">
+    <style>
+        body {
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(36, 6, 6, 0.6)),
+                url("{% static 'images/1.jpg' %}");
+                
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+
+
+
+    
+    <header class="bg-green-700/85 text-white p-4 shadow">
+        <div class="container mx-auto flex justify-between">
+            <h1 class="font-bold">
+                Professional Portal — M.Sc Sugar Technologist
+            </h1>
+
+            <nav class="space-x-3">
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'all_users' %}">All Users</a>
+                <a href="{% url 'edit_profile' %}">Edit Profile</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto mt-10">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+</body>
+</html>
